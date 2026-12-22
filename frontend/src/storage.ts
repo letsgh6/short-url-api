@@ -43,3 +43,12 @@ export function saveHistory(items: StoredLink[], storage: Storage = localStorage
 export function addToHistory(items: StoredLink[], item: StoredLink): StoredLink[] {
   return [item, ...items.filter((i) => i.code !== item.code)].slice(0, MAX_ITEMS);
 }
+
+// Dopasowanie po kodzie, nie po indeksie: kolejność i długość listy mogły się zmienić.
+export function applyClicks(
+  items: StoredLink[],
+  stats: { code: string; clicks: number }[],
+): StoredLink[] {
+  const clicks = new Map(stats.map((s) => [s.code, s.clicks]));
+  return items.map((item) => ({ ...item, clicks: clicks.get(item.code) ?? item.clicks }));
+}
