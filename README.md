@@ -9,6 +9,14 @@ uv sync
 uv run uvicorn main:app --reload
 ```
 
+## Endpointy
+
+- `POST /links`: tworzy krótki link z `{"url": "..."}`.
+- `GET /r/{code}`: przekierowuje i zlicza kliknięcia.
+- `GET /links/{code}/stats`: statystyki linku.
+- `DELETE /links/{code}`: usuwa link (204, a dla nieznanego kodu 404). Nie wymaga uwierzytelniania.
+- `GET /ready`: sprawdza, czy baza działa (200 albo 503).
+
 ## Frontend (Vite)
 
 Prosty interfejs w `frontend/` (TypeScript, bez frameworka): skracanie linków, kopiowanie, ostatnie linki

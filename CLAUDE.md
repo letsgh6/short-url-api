@@ -64,9 +64,9 @@ cd frontend && npm test                          # testy frontendu (Vitest); `np
 
 - `settings.json`: allowlista komend `uv sync`, `uv run pytest|ruff|python check.py`. `uv add/remove/lock` i `uvicorn` wymagają zgody (`ask`).
   Zablokowane są `pip install`, `uv pip` i odczyt `.env`.
-- Hooki: `guard-api.sh` (PreToolUse) blokuje `pip install`/`uv pip` oraz odczyt `.env` przez powłokę. Dopasowuje tekst
+- Hooki: `guard-api.sh` (PreToolUse) blokuje `pip install`/`uv pip`, odczyt `.env` przez powłokę i `git push --force`/`-f`. Dopasowuje tekst
   całego polecenia, więc daje fałszywe alarmy, gdy takie słowa są w treści heredoca. `py-check.sh` (PostToolUse) robi
-  `ruff format` + `ruff check` po edycji `.py` (wymaga `jq` i `uv`).
+  `ruff format` + `ruff check` po edycji `.py`, a dla plików w `tests/` także `pytest <plik> --no-cov` (wymaga `jq` i `uv`).
 - `/api-review` uruchamia `check.py`, bierze `git diff` i przekazuje oba subagentowi `api-reviewer` (tylko odczyt).
 - CI: `.github/workflows/ci.yaml` uruchamia `check.py` przy PR-ach i pushach do `main`.
 - Wersja dla Copilota jest w `.github/` (instrukcje, hooki, agent, skill). Przy zmianie zasad aktualizuj ją razem z tym plikiem

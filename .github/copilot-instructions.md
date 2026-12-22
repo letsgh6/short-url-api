@@ -57,7 +57,7 @@ cd frontend && npm test                          # testy frontendu (Vitest); `np
 ## Automatyzacja w `.github/`
 
 - `instructions/python.instructions.md`: zasady kodu, ładowane automatycznie dla `*.py` (`applyTo`).
-- `hooks/api.json`: dwa hooki. `guard-api.sh` (`preToolUse`) blokuje `pip install`/`uv pip` oraz odczyt `.env` przez powłokę.
+- `hooks/api.json`: dwa hooki. `guard-api.sh` (`preToolUse`) blokuje `pip install`/`uv pip`, odczyt `.env` przez powłokę i `git push --force`/`-f`.
   `py-check.sh` (`postToolUse`) robi `ruff format` + `ruff check` po edycji `.py` (wymaga `jq` i `uv`).
   Guard dopasowuje tekst całego wywołania, więc może dać fałszywy alarm, gdy takie słowa są w treści heredoca.
 - `skills/api-review/SKILL.md`: `/api-review` uruchamia `check.py`, bierze `git diff` i przekazuje oba subagentowi

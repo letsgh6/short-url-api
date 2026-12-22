@@ -34,6 +34,13 @@ if ((is_shell)); then
   if grep -Eq '(cat|less|more|head|tail|grep|sed|awk|bat|source)[[:space:]][^;&|]*\.env([^[:alnum:]_.-]|$)' <<<"$input"; then
     deny "plik .env może zawierać sekrety. Nie czytaj go. Dostępne ustawienia opisuje config.py (prefiks SHORT_URL_)."
   fi
+
+  # `git push --force` i `-f` (także z opcjami typu `git -C ścieżka`). `--force-with-lease` przechodzi.
+  git_push='git([[:space:]]+(-[Cc][[:space:]]+[^[:space:];&|]+|-[^[:space:];&|]+))*[[:space:]]+push'
+  force='[[:space:]](--force|-[[:alnum:]]*f[[:alnum:]]*)'
+  if grep -Eq "${git_push}([[:space:]][^;&|]*)?${force}${end}" <<<"$input"; then
+    deny "git push --force może nadpisać historię na zdalnym repozytorium. Użyj zwykłego git push albo poproś użytkownika, żeby wykonał to polecenie samodzielnie."
+  fi
 fi
 
 exit 0
