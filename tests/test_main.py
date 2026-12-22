@@ -23,6 +23,24 @@ def test_unknown_code_returns_404(client):
     assert client.get("/links/nope/stats").status_code == 404
 
 
+def test_delete_link(client):
+    code = client.post("/links", json={"url": "https://example.com/1"}).json()["code"]
+    other = client.post("/links", json={"url": "https://example.com/2"}).json()["code"]
+
+    r = client.delete(f"/links/{code}")
+    assert r.status_code == 204
+    assert r.content == b""
+
+    assert client.get(f"/r/{code}", follow_redirects=False).status_code == 404
+    assert client.get(f"/links/{code}/stats").status_code == 404
+    assert client.delete(f"/links/{code}").status_code == 404
+    assert client.get(f"/links/{other}/stats").status_code == 200
+
+
+def test_delete_unknown_code_returns_404(client):
+    assert client.delete("/links/nope").status_code == 404
+
+
 def test_invalid_url_returns_422(client):
     assert client.post("/links", json={"url": "to nie jest url"}).status_code == 422
 
